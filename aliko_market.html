@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110b">
+<title>ALIKO MARKET - کوردی</title>
+<style>
+:root{color-scheme:dark;--bg:#07110b;--panel:#111e16;--line:#294432;--green:#36d477;--muted:#a9b6ad}
+*{box-sizing:border-box}body{direction:rtl;margin:0;background:var(--bg);color:#fff;font:16px Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #183322;position:sticky;top:0;background:#07110bf2;z-index:2}
+.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand span,.green{color:var(--green)}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#14251a;color:white;padding:10px 14px}
+button.active,.primary{background:#238b4c;border-color:#238b4c}
+main{max-width:1050px;margin:auto;padding:25px 5% 50px}
+.hero{padding:35px 22px;border:1px solid #285538;border-radius:18px;background:linear-gradient(130deg,#174b2a,#0c1c12);margin:22px 0}
+.hero small{letter-spacing:1px;color:#c4f4d2}.hero h1{font-size:clamp(32px,7vw,55px);margin:12px 0}.muted{color:var(--muted)}
+.search{width:100%;padding:15px;border-radius:12px;border:1px solid var(--line);background:#142219;color:white}
+.filters{display:flex;gap:8px;overflow:auto;padding:15px 0}.filters button{white-space:nowrap}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #233c2b;border-radius:14px;padding:14px}
+.art{height:125px;border-radius:10px;background:#1b3021;display:grid;place-items:center;font-size:55px}
+.tag{font-size:11px;color:var(--green);margin-top:13px;font-weight:bold;letter-spacing:1px}
+.card h3{font-size:17px;min-height:40px}.price{color:var(--green);font-weight:bold;font-size:19px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+section.seller{margin-top:28px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{text-align:center;color:#89968d;border-top:1px solid #183322;padding:24px;font-size:12px}
+dialog{background:#111e16;color:white;border:1px solid var(--green);border-radius:16px;max-width:420px;width:90%;padding:22px}
+dialog::backdrop{background:#000b}.detail-art{text-align:center;font-size:65px;padding:20px}
+.notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#204a2d;border:1px solid var(--green);padding:12px 18px;border-radius:10px;display:none;z-index:5;max-width:90%;text-align:center}
+@media(min-width:700px){main{padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>ALIKO</span> MARKET</div><button id="savedBtn">♡ پاراستی <b id="savedCount">0</b></button></header>
+<main>
+<section class="hero"><small>بەخێربێن بۆ ALIKO</small><h1>بدۆزەوە.<br><span class="green">بگەڕێ.</span> یاری بکە.</h1><p class="muted">بازاڕا تەلەفزیۆن و یارییێن تۆپی پێ یێ تە.</p><b>⚽ جیهانا یارییا خۆ پێش بخە</b></section>
+<input class="search" id="search" placeholder="ل بازاڕێ بگەڕێ..." aria-label="Search marketplace">
+<nav class="filters" id="filters">
+<button class="active" data-cat="هەمی">هەمی</button><button data-cat="دیزاین">دیزاین</button><button data-cat="کەرەستە">کەرەستە</button><button data-cat="خزمەتگوزاری">خزمەتگوزاری</button>
+</nav>
+<div class="heading"><h2 id="listTitle">بەرهەمێن بازاڕێ</h2><span class="muted" id="count"></span></div>
+<div class="grid" id="products"></div>
+<section class="seller"><span class="green"><b>بەشا فرۆشیار</b></span><h2>دڤێت بەرهەمەکێ دابنێی؟</h2><p class="muted">دوای بڵاوکرنا ماڵپەڕی، دکارین هەژمارێن فرۆشیاران و بەرهەمێن ڕاستەقینە زیاد بکەین.</p><button class="primary" id="sellerInfo">زانیاریێن فرۆشیار</button></section>
+</main>
+<footer>ALIKO MARKET · نموونەیا یەکێ یا ماڵپەڕی<br><br>تنێ نموونەیێن بەرهەمانن. پارەدان و کڕین هێشتا چالاک نینن.</footer>
+<dialog id="detail"><div class="row"><b class="green">وردەکاریێن بەرهەمێ</b><button id="close">✕</button></div><div id="detailContent"></div><button class="primary" style="width:100%" id="saveItem">♡ بەرهەمێ بپارێزە</button></dialog>
+<div class="notice" id="notice"></div>
+<script>
+const items=[
+{id:1,name:"دیزاینا پۆستەرا تۆپی پێ",cat:"دیزاین",icon:"🎨",price:"$10",desc:"دیزاینا پۆستەرەکا تایبەت ب تۆپی پێ."},
+{id:2,name:"کۆنتڕۆڵەرا یاریێ",cat:"کەرەستە",icon:"🎮",price:"$25",desc:"نموونەیا بەرهەمەکێ کۆنتڕۆڵەرا یاریێ."},
+{id:3,name:"لۆگۆیا تایبەت یا تیمی",cat:"دیزاین",icon:"🛡️",price:"$8",desc:"هونەرا لۆگۆیەکا تایبەت یا تیمەکا تۆپی پێ."},
+{id:4,name:"دیزاینا ڕێکخستنا یاریێ",cat:"خزمەتگوزاری",icon:"🖥️",price:"$15",desc:"خزمەتگوزاریا دیزاینا ڕێکخستنا یاریێ."},
+{id:5,name:"بانەرا پرۆفایلا تۆپی پێ",cat:"دیزاین",icon:"⚽",price:"$6",desc:"بانەرەکا تایبەت یا تۆپی پێ بۆ تۆڕێن کۆمەڵایەتی."},
+{id:6,name:"پایەیا کۆنتڕۆڵەرێ",cat:"کەرەستە",icon:"🎯",price:"$12",desc:"نموونەیا کەرەستەیەکا مێزا یاریێ."}
+];
+let category="هەمی",saved=new Set(),selected=null,showSaved=false;
+const $=id=>document.getElementById(id);
+function notify(msg){$("notice").textContent=msg;$("notice").style.display="block";setTimeout(()=>$("notice").style.display="none",2300)}
+function render(){
+ const q=$("search").value.toLowerCase();
+ const list=items.filter(x=>(category==="هەمی"||x.cat===category)&&(!showSaved||saved.has(x.id))&&(x.name.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));
+ $("products").innerHTML=list.map(x=>`<article class="card"><div class="art">${x.icon}</div><div class="tag">${x.cat.toUpperCase()}</div><h3>${x.name}</h3><div class="row"><span class="price">${x.price}</span><button data-open="${x.id}">وردەکاری</button></div><button data-save="${x.id}" style="margin-top:12px">${saved.has(x.id)?"♥ پاراستی":"♡ پاراستن"}</button></article>`).join("");
+ $("count").textContent=list.length+" بەرهەم";$("savedCount").textContent=saved.size;$("listTitle").textContent=showSaved?"بەرهەمێن پاراستی":"بەرهەمێن بازاڕێ";
+ $("products").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openItem(+b.dataset.open));
+ $("products").querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>toggle(+b.dataset.save));
+}
+function toggle(id){saved.has(id)?saved.delete(id):saved.add(id);render();if(selected===id)updateSave();notify(saved.has(id)?"بەرهەم هاتە پاراستن":"بەرهەم ژ بەرهەمێن پاراستی هاتە ژێبرن")}
+function updateSave(){$("saveItem").textContent=saved.has(selected)?"♥ پاراستیە — ژێ ببە":"♡ بەرهەمێ بپارێزە"}
+function openItem(id){selected=id;const x=items.find(i=>i.id===id);$("detailContent").innerHTML=`<div class="detail-art">${x.icon}</div><div class="tag">${x.cat.toUpperCase()}</div><h2>${x.name}</h2><div class="price">${x.price}</div><p class="muted">${x.desc}</p><p class="muted">بەرهەمێ نموونەیی · بۆ کڕین بەردەست نینە.</p>`;updateSave();$("detail").showModal()}
+$("search").addEventListener("input",render);
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;showSaved=false;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));$("savedBtn").classList.remove("active");render()});
+$("savedBtn").onclick=()=>{showSaved=!showSaved;$("savedBtn").classList.toggle("active",showSaved);render()};
+$("close").onclick=()=>$("detail").close();$("saveItem").onclick=()=>toggle(selected);
+$("sellerInfo").onclick=()=>notify("تۆمارکرنا فرۆشیاران هێشتا ل ڤێ نموونەیێ چالاک نەبوویە.");
+render();
+</script>
+</body>
+</html>
